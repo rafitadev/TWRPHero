@@ -1,4 +1,6 @@
 # Platform
+DEVICE_PATH := device/samsung/hero2lte
+
 BOARD_VENDOR := samsung
 TARGET_BOARD_PLATFORM := exynos5
 TARGET_SOC := exynos8890
@@ -8,34 +10,53 @@ TARGET_NO_RADIOIMAGE := true
 
 # Architecture
 TARGET_ARCH := arm64
-TARGET_ARCH_VARIANT := armv8-a-branchprot
+TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_ABI := arm64-v8a
-TARGET_CPU_ABI2 := armeabi-v7a  # Ensure 32-bit compatibility for primary
 TARGET_CPU_VARIANT := cortex-a53
-TARGET_CPU_SMP := true
 
-# Secondary Architecture
 TARGET_2ND_ARCH := arm
-TARGET_2ND_ARCH_VARIANT := armv8-a
+TARGET_2ND_ARCH_VARIANT := armv7-a-neon
 TARGET_2ND_CPU_ABI := armeabi-v7a
-TARGET_2ND_CPU_ABI2 := armeabi  # Ensure 32-bit compatibility for secondary
+TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := cortex-a53
 
-# Enable 64-bit support explicitly
-TARGET_SUPPORTS_64_BIT_APPS := true
-TARGET_IS_64BIT := true # Explicitly set for clarity
+# Kernel / boot image
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/kernel
+BOARD_KERNEL_IMAGE_NAME := kernel
+BOARD_KERNEL_PAGESIZE := 2048
+BOARD_KERNEL_BASE := 0x10000000
+BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/mkbootimg.mk
+BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 \
+    --ramdisk_offset 0x01000000 \
+    --tags_offset 0x00000100 \
+    --board SRPOI30A000RU \
+    --dt $(DEVICE_PATH)/dt.img
 
-# Partition Sizes
+# Partitions
 BOARD_FLASH_BLOCK_SIZE := 131072
 BOARD_BOOTIMAGE_PARTITION_SIZE := 41943040
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 47185920
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 48234496
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 4508876800
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 25031409664
 
-# Workaround para o Soong não ignorar a criação do binário
-TARGET_COPY_OUT_RECOVERY := recovery
-BOARD_HAS_NO_SELECTIVE_METADATA := true
+# File systems
+BOARD_HAS_LARGE_FILESYSTEM := true
+TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_USERIMAGES_USE_F2FS := true
 
-# Forcing some additional build flags (optional, uncomment if needed)
-# TARGET_BOARD_AUTO_FSTAB := true # This might be needed for automatic fstab generation in some builds
-# BOARD_USES_RECOVERY_AS_BOOT := false # Explicitly setting if not using recovery as boot
+# Recovery
+TARGET_COPY_OUT_RECOVERY := recovery
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
+TARGET_RECOVERY_PIXEL_FORMAT := "ABGR_8888"
+TW_THEME := portrait_hdpi
+RECOVERY_SDCARD_ON_DATA := true
+TW_BRIGHTNESS_PATH := "/sys/devices/13900000.dsim/backlight/panel/brightness"
+TW_MAX_BRIGHTNESS := 255
+TW_DEFAULT_BRIGHTNESS := 162
+TW_NO_REBOOT_BOOTLOADER := true
+TW_HAS_DOWNLOAD_MODE := true
+TW_INCLUDE_NTFS_3G := true
+TW_NO_EXFAT_FUSE := true
+TW_EXTRA_LANGUAGES := true
+TARGET_USE_CUSTOM_LUN_FILE_PATH := "/sys/devices/15400000.usb/15400000.dwc3/gadget/lun%d/file"

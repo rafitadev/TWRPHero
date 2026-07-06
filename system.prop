@@ -1,5 +1,4 @@
 # Universal8890
-ro.hardware=samsungexynos8890
 ro.chipname=exynos8890
 ro.arch=exynos8890
 ro.lcd_min_brightness=0
