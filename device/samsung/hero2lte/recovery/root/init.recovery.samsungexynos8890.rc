@@ -1,0 +1,10 @@
+# Recovery init for Samsung universal8890 devices.
+
+import /init.recovery.twrp.rc
+import /init.recovery.usb.rc
+
+on init
+    export LD_LIBRARY_PATH /system/lib64:/system/lib
+
+on fs
+    mount_all /fstab.samsungexynos8890

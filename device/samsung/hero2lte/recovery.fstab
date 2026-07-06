@@ -1,0 +1,17 @@
+# TWRP fstab for Samsung Galaxy S7 Edge (hero2lte / Exynos 8890)
+# <mount_point>    <fstype>    <device>                                            <flags>
+
+/boot              emmc        /dev/block/platform/155a0000.ufs/by-name/BOOT
+/recovery          emmc        /dev/block/platform/155a0000.ufs/by-name/RECOVERY   flags=backup=1;display="Recovery";flashimg=1
+/system            ext4        /dev/block/platform/155a0000.ufs/by-name/SYSTEM     flags=display="System";backup=1;wipeingui
+/system_image      emmc        /dev/block/platform/155a0000.ufs/by-name/SYSTEM     flags=display="System Image";backup=1;flashimg=1
+/data              ext4        /dev/block/platform/155a0000.ufs/by-name/USERDATA   flags=display="Data";backup=1;wipeingui;encryptable=footer;length=-20480
+/cache             ext4        /dev/block/platform/155a0000.ufs/by-name/CACHE      flags=display="Cache";backup=1;wipeingui
+/misc              emmc        /dev/block/platform/155a0000.ufs/by-name/OTA
+/modem             emmc        /dev/block/platform/155a0000.ufs/by-name/RADIO      flags=backup=1;display="Baseband"
+/modem_debug       emmc        /dev/block/platform/155a0000.ufs/by-name/CP_DEBUG   flags=backup=1;display="Baseband (Debug)";subpartitionof=/modem
+/efs               ext4        /dev/block/platform/155a0000.ufs/by-name/EFS        flags=backup=1;display="EFS"
+
+# Removable storage
+/external_sd       vfat        /dev/block/mmcblk0p1    /dev/block/mmcblk0         flags=display="Micro SDcard";storage;wipeingui;removable
+/usb-otg           vfat        /dev/block/sde1         /dev/block/sde             flags=display="USB-OTG";storage;wipeingui;removable
