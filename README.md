@@ -1,39 +1,33 @@
-# TWRP device tree for Samsung S7 Edge aka hero2lte
+# TWRP Recovery for Samsung Galaxy S7 Edge (Exynos)
 
- Copyright (C) 2020 Ananjaser1211 Open-source
+## Device Info
+- **Model:** Samsung Galaxy S7 Edge (Exynos 8890)
+- **Codename:** `hero2lte` (G935F/FD/W8/S/K/L)
+- **Architecture:** arm64
 
- Licensed under the Apache License, Version 2.0 (the "License");
- you may not use this file except in compliance with the License.
- You may obtain a copy of the License at
+## Build Details
+- **TWRP Version:** 3.7.0_12-1
+- **Base Android Version:** 12.1 (AOSP)
+- **Status:** Compiled Successfully (54MB Image)
 
- http://www.apache.org/licenses/LICENSE-2.0
+## Fixes & Improvements in this Repo
+1. **Partition Overflow Fix:** Increased `BOARD_RECOVERYIMAGE_PARTITION_SIZE` to 64MB to accommodate modern ramdisks.
+2. **Ramdisk Modernization:** 
+   - Moved files from `/sbin` to root as required by Android 12 standards.
+   - Updated `init.recovery.universal8890.rc` for proper hardware initialization.
+3. **FBE & Metadata Support:** Updated `recovery.fstab` to support File-Based Encryption (FBE) and Metadata partitions.
+4. **Build System Compatibility:** Switched to `twrp_hero2lte` product prefix for compatibility with newer Minimal Manifests.
 
- Unless required by applicable law or agreed to in writing, software
- distributed under the License is distributed on an "AS IS" BASIS,
- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- See the License for the specific language governing permissions and
- limitations under the License.
+## How to Build
+```bash
+# Initialize repo
+repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1
 
+# Clone this device tree
+git clone https://github.com/rafitadev/TWRPHero device/samsung/hero2lte
 
-Add to `.repo/local_manifests/hero2lte.xml`:
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<manifest>
-  <project name="ananjaser1211/android_device_samsung_hero" path="device/samsung/hero2lte" remote="github" revision="hero2lte" />
-  <project path="external/busybox" name="android_external_busybox" remote="TeamWin" revision="android-9.0" />
-</manifest>
+# Build
+source build/envsetup.sh
+lunch twrp_hero2lte-eng
+mka recoveryimage
 ```
-
-Then run `repo sync` to check it out.
-
-To build:
-
-```sh
-export ALLOW_MISSING_DEPENDENCIES=true
-. build/envsetup.sh
-lunch omni_hero2lte-eng
-mke -j64 recoveryimage
-```
-
-Kernel sources are available at: https://github.com/https://github.com/ananjaser1211/Cronos_8890/
